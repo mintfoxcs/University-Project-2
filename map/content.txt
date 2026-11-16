@@ -1,0 +1,10 @@
+# Content for the rooms, items, npcs and machines in layout.txt
+# One entry per line, fields separated by ;
+#
+# ROOM;<room id>;<name>;<description>
+# ITEM;<item slot or room id>;<name>;<description>;<text shown when used>
+# NPC;<room id>;<name>;<dialogue>
+# MACHINE;<room id>;PRODUCER;<name>;<description>;<ON or OFF>;<resource made>;<amount>
+# MACHINE;<room id>;CONSUMER;<name>;<description>;<ON or OFF>;<resource used>;<amount>
+# MACHINE;<room id>;CONVERTER;<name>;<description>;<ON or OFF>;<resource used>;<amount>;<resource made>;<amount>
+# RESOURCE;<name>;<starting amount>
