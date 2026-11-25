@@ -1,8 +1,8 @@
 package org.uob.a2.gameobjects;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.uob.ac.simulation.Producer;
-import org.uob.ac.simulation.Consumer;
+import org.uob.a2.simulation.Producer;
+import org.uob.a2.simulation.Consumer;
 
 
 public class GameMap {
@@ -24,6 +24,37 @@ public class GameMap {
         currentScore = new Score();
         running = true;
         tickCount = 0;
+    }
+
+    //Map drawing methods
+    public String drawMap() {
+        return " ".repeat(17) + tag("ICE AGE") + "───" + tag("MEDIEVAL EUROPE") + "............." + "\n"
+            + " ".repeat(38) + ":" + " ".repeat(19) + ":" + "\n"
+            + " ".repeat(38) + ":" + " ".repeat(19) + ":" + "\n"
+            + " ".repeat(12) + tag("MEDERTERANIAN SEA") + "───" + tag("LONDON") + " ".repeat(16) + ":" + "\n"
+            + " ".repeat(38) + "│" + " ".repeat(19) + ":" + "\n"
+            + " ".repeat(38) + "│" + " ".repeat(19) + ":" + "\n"
+            + " ".repeat(32) + tag("ANCIENT EGYPT") + "───" + tag("PREHISTORIC ERA") + "\n"
+            + " " + "\n"
+            + "Solid lines: Direct links     Partial lines: Non-Adjacant links";
+    }
+
+    public String tag(String roomName) {
+        for(int i = 0; i < visited.size(); i++) {
+            if(visited.get(i).equalsIgnoreCase(roomName)) {
+                if(visited.get(i).equalsIgnoreCase(currentRoom.getName())) {
+                    return ">" + roomName + "<";
+                }
+                else {
+                    return "[" + roomName + "]";
+                }
+            }
+        }
+        String temp = "";
+        for(int i = 0; i < roomName.length(); i++) {
+            temp = temp + "?";
+        }
+        return "[" + temp + "]";
     }
     
     public boolean isRunning() {
@@ -83,12 +114,30 @@ public class GameMap {
     
     public String tick() {
         increment();
-        String output = "";
+        String machineText = "";
         for(Machine machine : machines) {
             if(machine instanceof Producer && !(machine instanceof Consumer)) {
-                messages = messages + machine.tick(resources) + "\n";
+                machineText = machineText + machine.tick(resources) + "\n";
             }
         }
-        return messages;
+        
+        for(Machine machine : machines) {
+            if(machine instanceof Producer && machine instanceof Consumer) {
+                machineText = machineText + machine.tick(resources) + "\n";
+            }
+        }
+        
+        for(Machine machine : machines) {
+            if(!(machine instanceof Producer) && machine instanceof Consumer) {
+                machineText = machineText + machine.tick(resources) + "\n";
+            }
+        }
+        for(EndCondition endCondition : endConditions) {
+            if(endCondition.isMet(this)) {
+                setRunning(false);
+                machineText = machineText + endCondition.getMessage();
+            }
+        }
+        return machineText;
     }
 }
