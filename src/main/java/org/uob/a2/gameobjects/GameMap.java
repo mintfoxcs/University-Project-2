@@ -104,7 +104,7 @@ public class GameMap {
         return resources.getOrDefault(name, 0);
     }
 
-    public int get() {
+    public int getTick() {
         return tickCount;
     }
 
