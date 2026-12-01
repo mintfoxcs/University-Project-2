@@ -25,11 +25,16 @@ ITEM;R3;Old Boot;A wet, soggy old boot. Nothing special about it. You check the 
 
 # NPC;<room id>;<name>;<dialogue>
 
-
+NPC;R5;Captain;Well i've never seen anyone like you in all my days! You've joined us at a bad time you little scallywag - our ships about to go down! I think one of your little machines landed on our ship though, can you give it a try?
 
 # MACHINE;<room id>;<machine>;<name>;<description>;<ON or OFF>;<resource used>;<amount>
+
 MACHINE;R0;PRODUCER;GENERATOR;A very out-of-place machine that seems to generate power for your talisman. It looks like it's from the present day... maybe it got taken with you?;ON;POWER;3
+
 MACHINE;R4;CONSUMER;LEAKAGE;Some form of void, that is sapping power from you. You should probably try turning it off...;ON;POWER;5
+
 MACHINE;R5;CONVERTER;???;A strange looking machine that reads 'POWER NEEDED: 5'. Not sure what it does though...;OFF;POWER;5;FRAGMENTS;1
+
 RESOURCE;POWER;30
+
 RESOURCE;FRAGMENTS;0
