@@ -3,6 +3,12 @@ import java.io.IOException;
 import org.uob.a2.gameobjects.GameMap;
 import org.uob.a2.gameobjects.Room;
 import org.uob.a2.gameobjects.Exit;
+import org.uob.a2.gameobjects.Npc;
+import org.uob.a2.gameobjects.ProducerMachine;
+import org.uob.a2.gameobjects.ConsumerMachine;
+import org.uob.a2.gameobjects.ConverterMachine;
+import org.uob.a2.gameobjects.Item;
+import org.uob.a2.gameobjects.Key;
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.nio.file.Files;
@@ -30,6 +36,15 @@ public class MapLoader {
         }
         return result;
     }
+
+    private int parseAmount(String text, String line) throws MapFileException {
+        try {
+            return Integer.parseInt(text);
+        }
+        catch(NumberFormatException e) {
+            throw new MapFileException("NOT A NUMBER: " + text);
+        }
+    }
     
     public GameMap load() throws IOException, MapFileException {
         ArrayList<String> contentLines = readLines(contentFile);
@@ -49,10 +64,12 @@ public class MapLoader {
 
         ArrayList<String> layoutLines = readLines(layoutFile);
         ArrayList<String> lockedRooms = new ArrayList<>();
+        HashMap<String,String> lockedSlots = new HashMap<>();
         for(String line : layoutLines) {
             String[] parts = line.split(" ");
             if(parts[0].equals("LOCKED")) {
                 lockedRooms.add(parts[1]);
+                lockedSlots.put(parts[2],parts[1]);
             }
         }
         
@@ -87,12 +104,146 @@ public class MapLoader {
 
         for(String line: layoutLines) {
             String[] parts = line.split(" ");
-            if()
+            if(parts[0].equals("ITEM_SLOT")) {
+                if(parts.length != 2 && parts.length != 3) {
+                    throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                }
+                if(!rooms.containsKey(parts[1])) {
+                    throw new MapFileException("UNKNOWN ROOM" + line);
+                }
+                String key = "";
+                if(parts.length == 3) {
+                    key = parts[2];
+                }
+                else {
+                    key = parts[1];
+                }
+
+                if(slots.containsKey(key)) {
+                    throw new MapFileException("DUPLICATE" + key);
+                }
+                slots.put(key,parts[1]);
+            }
+        }
+        GameMap map = new GameMap(startingRoom);
+
+        for(String line : contentLines) {
+            String[] parts = line.split(";");
+            if(parts[0].equals("RESOURCE")) {
+                
+                if(parts.length != 3) {
+                    throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                }
+                try {
+                    int amount = Integer.parseInt(parts[2]);
+                    map.addResource(parts[1], amount);
+                }
+                catch(NumberFormatException e) {
+                    throw new MapFileException("NOT A NUMBER: " + parts[2]);
+                }
+            }
+
+            if(parts[0].equals("NPC")) {
+                if(parts.length != 4) {
+                    throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                }
+                Room room = rooms.get(parts[1]);
+                if(room == null) {
+                    throw new MapFileException("ROOM DOES NOT EXIST " + parts[1]);
+                }
+                room.addNpc(new Npc(parts[2],"FILLER",parts[3]));
+            }
+
+            if(parts[0].equals("MACHINE")) {
+                if(parts.length != 8 && parts.length != 10) {
+                    throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                }
+                Room room = rooms.get(parts[1]);
+                if(room == null) {
+                    throw new MapFileException("ROOM DOES NOT EXIST " + parts[1]);
+                }
+                if(parts[2].equals("PRODUCER")) {
+                    if(parts.length != 8) {
+                        throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                    }
+                    int amount = parseAmount(parts[7],line);
+                    ProducerMachine machine = new ProducerMachine(parts[3],parts[4],amount,parts[6]);
+                    machine.setMachineStatus(parts[5].equals("ON"));
+                    room.addMachine(machine);
+                    map.addMachine(machine);
+                }
+                else if(parts[2].equals("CONSUMER")) {
+                    if(parts.length != 8) {
+                        throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                    }
+                    int amount = parseAmount(parts[7],line);
+                    ConsumerMachine machine = new ConsumerMachine(parts[3],parts[4],amount,parts[6]);
+                    machine.setMachineStatus(parts[5].equals("ON"));
+                    room.addMachine(machine);
+                    map.addMachine(machine);
+                }
+
+                else if(parts[2].equals("CONVERTER")) {
+                    if(parts.length != 10) {
+                        throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                    }
+                    int usedAmount = parseAmount(parts[7],line);
+                    int madeAmount = parseAmount(parts[9],line);
+                    ConverterMachine machine = new ConverterMachine(parts[3],parts[4],madeAmount,parts[8],usedAmount,parts[6]);
+                    machine.setMachineStatus(parts[5].equals("ON"));
+                    room.addMachine(machine);
+                    map.addMachine(machine);
+                }
+
+                else {
+                    throw new MapFileException("UNKNOWN MACHINE TYPE" + parts[2]);
+                }
+            }
+
+            if(parts[0].equals("ITEM")) {
+                if(parts.length != 5) {
+                    throw new MapFileException("INCORRECT NUMBER OF PARAMETERS");
+                }
+                String roomId = slots.get(parts[1]);
+                if(roomId == null) {
+                    throw new MapFileException("NO ROOM ID " + parts[1]);
+                }
+                Room room = rooms.get(roomId);
+                if(room == null) {
+                    throw new MapFileException("NO ROOM " + parts[1]);
+                }
+                String lockedId = lockedSlots.get(parts[1]);
+                if(lockedId != null) {
+                    Room lockedRoom = rooms.get(lockedId);
+
+                    Room roomExit = null;
+                    for(Room r : rooms.values()) {
+                        for(Exit e : r.getAllExits()) {
+                            if(e.getDestination() == lockedRoom) {
+                                roomExit = r;
+                            }
+                        }
+                    }
+                    if(roomExit == null) {
+                        throw new MapFileException("NO EXIT TO " + lockedId);
+                    }
+
+                    Key key = new Key(parts[2],parts[3],roomExit,parts[4]);
+                    for(Room r : rooms.values()) {
+                        for(Exit e : r.getAllExits()) {
+                            if(e.getDestination() == lockedRoom) {
+                                key.addTarget(e);
+                            }
+                        }
+                    }
+                    room.addItem(key);
+                }
+                else {
+                    room.addItem(new Item(parts[2],parts[3],room,parts[4]));
+                }
+            }
         }
 
-
-            
-        GameMap map = new GameMap(startingRoom);
-        return null;
+        return map;
     }
 }

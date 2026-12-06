@@ -3,14 +3,14 @@ import org.uob.a2.simulation.Producer;
 import org.uob.a2.simulation.Consumer;
 import java.util.HashMap;
 
-public class ConvertorMachine extends Machine implements Producer, Consumer {
+public class ConverterMachine extends Machine implements Producer, Consumer {
     private int producerAmount;
     private String producerResource;
     private int consumerAmount;
     private String consumerResource;
 
     //Constructor
-    public ConvertorMachine(String name, String description, int producerAmount, String producerResource, int consumerAmount, String consumerResource) {
+    public ConverterMachine(String name, String description, int producerAmount, String producerResource, int consumerAmount, String consumerResource) {
         super(name,description);
         this.producerAmount = producerAmount;
         this.producerResource = producerResource;

@@ -96,11 +96,11 @@ public class Room extends GameObject {
         return null;
     }
 
-    public ArrayList getAllExits() {
+    public ArrayList<Exit> getAllExits() {
         return exits;
     }
 
-    public ArrayList getAllMachines() {
+    public ArrayList<Machine> getAllMachines() {
         return machines;
     }
     
