@@ -15,14 +15,20 @@ public class Key extends Item {
 
     @Override
     public String use(GameMap map) {
-        if(map.getCurrentRoom() != getUsedIn()) {
-            return "WRONG ROOM TO USE THIS KEY.";         
+        boolean inRightRoom = false;
+        for(Exit exit: targets) {
+            if(map.getCurrentRoom().getAllExits().contains(exit)) {
+                inRightRoom = true;
+            }
+        }
+        if(!inRightRoom) {
+            return "WRONG ROOM TO USE KEY.";
         }
         boolean anyUnlocked = false;
         for(Exit exit : targets) {
             if(exit.getLocked()) {
                 exit.setLocked(false);
-                //map.getScore.unlock();
+                map.getScore().unlock();
                 anyUnlocked = true;
             }
         }

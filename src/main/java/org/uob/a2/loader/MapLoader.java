@@ -47,6 +47,14 @@ public class MapLoader {
     }
     
     public GameMap load() throws IOException, MapFileException {
+        ArrayList<String> validInputs = new ArrayList<>();
+        validInputs.add("ROOM");
+        validInputs.add("EXIT");
+        validInputs.add("START");
+        validInputs.add("LOCKED");
+        validInputs.add("ITEM_SLOT");
+        validInputs.add("NPC_SLOT");
+        
         ArrayList<String> contentLines = readLines(contentFile);
         for(String line : contentLines) {
             String[] parts = line.split(";");
@@ -63,6 +71,12 @@ public class MapLoader {
         }
 
         ArrayList<String> layoutLines = readLines(layoutFile);
+        for(String line : layoutLines) {
+            String[] parts = line.split(" ");
+            if(!validInputs.contains(parts[0])) {
+                throw new MapFileException("UNKNOWN LINE " + parts[0]);
+            }
+        }
         ArrayList<String> lockedRooms = new ArrayList<>();
         HashMap<String,String> lockedSlots = new HashMap<>();
         for(String line : layoutLines) {
@@ -73,7 +87,7 @@ public class MapLoader {
             }
         }
         
-        for(String line: layoutLines) {
+        for(String line : layoutLines) {
             String[] parts = line.split(" ");
             if(parts[0].equals("EXIT")) {
                 boolean locked = lockedRooms.contains(parts[3]);
