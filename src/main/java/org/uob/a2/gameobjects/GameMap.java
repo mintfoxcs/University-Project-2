@@ -28,15 +28,15 @@ public class GameMap {
 
     //Map drawing methods
     public String drawMap() {
-        return " ".repeat(17) + tag("ICE AGE") + "───" + tag("MEDIEVAL EUROPE") + "............." + "\n"
-            + " ".repeat(38) + ":" + " ".repeat(19) + ":" + "\n"
-            + " ".repeat(38) + ":" + " ".repeat(19) + ":" + "\n"
-            + " ".repeat(12) + tag("MEDERTERANIAN SEA") + "───" + tag("LONDON") + " ".repeat(16) + ":" + "\n"
-            + " ".repeat(38) + "│" + " ".repeat(19) + ":" + "\n"
-            + " ".repeat(38) + "│" + " ".repeat(19) + ":" + "\n"
-            + " ".repeat(32) + tag("ANCIENT EGYPT") + "───" + tag("PREHISTORIC ERA") + "\n"
-            + " " + "\n"
-            + "Solid lines: Direct links     Partial lines: Non-Adjacant links";
+        return " ".repeat(8) + tag("ICE AGE") + "─".repeat(19) + tag("MEDIEVAL EUROPE") + "...." + "\n"
+            + " ".repeat(37) + ":" + " ".repeat(13)  + " ".repeat(5) + ":" + "\n"
+            + " ".repeat(37) + ":" + " ".repeat(13) + " ".repeat(5) + ":" + "\n"
+            + " ".repeat(3) + tag("MEDITERRANEAN SEA") + "─".repeat(15) + ":" + "───" + tag("LONDON") + "........" + "\n"
+            + " ".repeat(37) + ":" + " ".repeat(7) + "│" +  "\n"
+            + " ".repeat(37) + ":" + " ".repeat(7) + "│" + "\n"
+            + " ".repeat(4) + tag("PREHISTORIC ERA") + ".".repeat(17) + tag("ANCIENT EGYPT") + "\n"
+            + "\n"
+            + "Solid lines: Direct links     Dotted lines: Non-Adjacant links";
     }
 
     public String tag(String roomName) {
@@ -136,6 +136,7 @@ public class GameMap {
             if(endCondition.isMet(this)) {
                 setRunning(false);
                 machineText = machineText + endCondition.getMessage();
+                break;
             }
         }
         return machineText;

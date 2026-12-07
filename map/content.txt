@@ -13,7 +13,7 @@ ROOM;R3;MEDIEVAL EUROPE;Walking around this new era, you realise you are inside 
 
 ROOM;R4;ICE AGE;As you enter this era, it feels familiar. Freezing cold, ice everywhere you can see, its just like your favourite film! Your attire isn't exactly approprite however, and you can't stay here long in just shorts and a t-shirt...
 
-ROOM;R5;MEDERTERANIAN SEA;As you enter this new era, you are instantly met with a roaring wave that knocks you to your knees. Salty sea water splashes into your eyes and temporarily blinds you, as you scramble around the pirate ship to find anything to help you escape the clutches of the storm around you. As you crawl into the ship to find shelter, a one-legged figure ominously stands staring right through your soul. While he does look scary, he might be able to help...
+ROOM;R5;MEDITERRANEAN SEA;As you enter this new era, you are instantly met with a roaring wave that knocks you to your knees. Salty sea water splashes into your eyes and temporarily blinds you, as you scramble around the pirate ship to find anything to help you escape the clutches of the storm around you. As you crawl into the ship to find shelter, a one-legged figure ominously stands staring right through your soul. While he does look scary, he might be able to help...
 
 # ITEM;<item slot or room id>;<name>;<description>;<text shown when used>
 
@@ -33,7 +33,7 @@ MACHINE;R0;PRODUCER;GENERATOR;A very out-of-place machine that seems to generate
 
 MACHINE;R4;CONSUMER;LEAKAGE;Some form of void, that is sapping power from you. You should probably try turning it off...;ON;POWER;5
 
-MACHINE;R5;CONVERTER;???;A strange looking machine that reads 'POWER NEEDED: 5'. Not sure what it does though...;OFF;POWER;5;FRAGMENTS;1
+MACHINE;R5;CONVERTER;CONVERTER;A strange looking machine that reads 'POWER NEEDED: 5'. Not sure what it makes though...;OFF;POWER;5;FRAGMENTS;1
 
 RESOURCE;POWER;30
 

@@ -21,7 +21,7 @@ public class ConverterMachine extends Machine implements Producer, Consumer {
     @Override
     public String tick(HashMap<String, Integer > resources) {
         if(!isOn()) {
-            return "MACHINE IS TURNED OFF.";
+            return " ";
         }
         else {
             int currentConsumer = resources.getOrDefault(consumerResource, 0);
@@ -32,7 +32,7 @@ public class ConverterMachine extends Machine implements Producer, Consumer {
             else {
                 resources.put(producerResource, currentProducer + producerAmount);
                 resources.put(consumerResource, currentConsumer - consumerAmount);
-                return "MACHINE USED. YOU USED " + consumerAmount + " OF " + consumerResource + " AND MADE " + producerAmount + " OF " + producerResource;
+                return getName() + "USED. YOU USED " + consumerAmount + " " + consumerResource + " AND MADE " + producerAmount + " " +  producerResource;
             }
         }
     }

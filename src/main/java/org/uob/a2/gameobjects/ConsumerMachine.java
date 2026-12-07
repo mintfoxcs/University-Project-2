@@ -16,7 +16,7 @@ public class ConsumerMachine extends Machine implements Consumer {
     @Override
     public String tick(HashMap<String, Integer> resources) {
         if(!isOn()) {
-            return "MACHINE IS TURNED OFF.";
+            return " ";
         }
         else {
             int current = resources.getOrDefault(consumerResource, 0);
@@ -25,11 +25,12 @@ public class ConsumerMachine extends Machine implements Consumer {
             }
             else {
                resources.put(consumerResource, current - consumerAmount);
-            return "MACHINE USED. YOU USED " + consumerAmount + " OF " + consumerResource; 
+            return getName() + " USED. YOU USED " + consumerAmount + " " + consumerResource; 
             }
         }
     }
 
+    //getters
     public String getConsumerResource() {
         return consumerResource;
     }

@@ -16,15 +16,16 @@ public class ProducerMachine extends Machine implements Producer {
     @Override
     public String tick(HashMap<String, Integer> resources) {
         if(!isOn()) {
-            return "MACHINE IS TURNED OFF.";
+            return " ";
         }
         else {
             int current = resources.getOrDefault(producerResource, 0);
             resources.put(producerResource, current + producerAmount);
-            return "MACHINE USED. YOU MADE " + producerAmount + " OF " + producerResource;
+            return getName() + " USED. YOU MADE " + producerAmount + " " + producerResource;
         }
     }
 
+    //getter methods
     public String getProducerResource() {
         return producerResource;
     }
